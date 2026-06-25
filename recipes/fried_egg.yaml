@@ -1,0 +1,52 @@
+name: Fried egg, over-easy
+description: A single fried egg, flipped once, with a runny yolk.
+
+steps:
+  - id: heat_oil
+    instruction: Heat the pan over medium heat with a teaspoon of oil.
+    expected_states:
+      - oil_heating
+      - oil_hot
+    voice_cue_entry: Heat your pan over medium heat with a teaspoon of oil.
+    voice_cue_complete: Oil looks hot. Crack the egg in now.
+    voice_cue_timeout: I have not seen oil yet. Add oil and continue heating.
+    max_duration_seconds: 90
+
+  - id: crack_egg
+    instruction: Crack the egg gently into the pan.
+    expected_states:
+      - raw_egg
+      - whites_setting
+    voice_cue_entry: Crack the egg in gently.
+    voice_cue_complete: Egg is in. Let the bottom set.
+    voice_cue_timeout: Once the egg is in the pan, the whites should start to turn opaque.
+    max_duration_seconds: 30
+
+  - id: whites_setting
+    instruction: Wait for the egg whites to turn fully opaque.
+    expected_states:
+      - whites_setting
+      - whites_set
+    voice_cue_entry: Watch the whites. They should turn from clear to opaque.
+    voice_cue_complete: Whites look set. Time to flip.
+    voice_cue_timeout: If the whites are taking long to set, nudge the heat up a touch.
+    max_duration_seconds: 120
+
+  - id: flip
+    instruction: Flip the egg carefully — keep the yolk intact.
+    expected_states:
+      - egg_flipped
+    voice_cue_entry: Flip the egg carefully. Keep the yolk intact.
+    voice_cue_complete: Flipped. Just a few more seconds.
+    voice_cue_timeout: Flip the egg now.
+    max_duration_seconds: 20
+
+  - id: finish
+    instruction: Cook ten more seconds, then plate.
+    expected_states:
+      - egg_flipped
+      - plated
+    voice_cue_entry: Cook for ten more seconds, then plate.
+    voice_cue_complete: Serve immediately.
+    voice_cue_timeout: Plate the egg now before the yolk firms up.
+    max_duration_seconds: 20
